@@ -55,6 +55,7 @@ const checkWin = () => {
             boxes[c].classList.add("winner");
 
             showWinningLine(pattern);
+            line.style.display = "block";
 
             winnerImg.style.width = "200px";
 
@@ -83,17 +84,17 @@ const showWinningLine = (pattern) => {
 
         else if (pattern[1] === 3) {
             line.style.left = "16.67%";
-            line.style.transform = "translateX(-50%) rotate(90deg)";
+            line.style.width = "90%";
+            line.style.transform = "translate(-50%, -50%) rotate(90deg)";
         }
 
         else if (pattern[1] === 4) {
-            line.style.transform = "rotate(45deg)";
+            line.style.transform = "translateY(-50%) rotate(45deg)";
         }
 
     }
 
     else if (pattern[0] === 1) {
-
         line.style.top = "50%";
     }
 
@@ -101,35 +102,29 @@ const showWinningLine = (pattern) => {
 
         if (pattern[1] === 5) {
             line.style.left = "83.33%";
-            line.style.transform = "translateX(-50%) rotate(90deg)";
+            line.style.transform = "translate(-50%, -50%) rotate(90deg)";
         }
 
         else {
-            line.style.transform = "rotate(-45deg)";
+            line.style.transform = "translateY(-50%) rotate(-45deg)";
         }
 
     }
 
     else if (pattern[0] === 3) {
-
         line.style.top = "50%";
         line.style.left = "16.67%";
-        line.style.transform = "translateX(-50%) rotate(90deg)";
-
+        line.style.transform = "translate(-50%, -50%) rotate(90deg)";
     }
 
     else if (pattern[0] === 4) {
-
         line.style.top = "50%";
         line.style.left = "50%";
-        line.style.transform = "translateX(-50%) rotate(90deg)";
-
+        line.style.transform = "translate(-50%, -50%) rotate(90deg)";
     }
 
     else if (pattern[0] === 6) {
-
         line.style.top = "83.33%";
-
     }
 
 };
@@ -199,6 +194,7 @@ reset.addEventListener("click", () => {
     info.innerText = "Turn for X";
 
     line.style.width = "0";
+    line.style.display = "none";
 
     line.style.transform = "translateY(-50%)";
 
